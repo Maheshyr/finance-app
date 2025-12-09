@@ -1,0 +1,104 @@
+/* =========================================================
+   HEADER STYLES — MAIN WRAPPER
+   ========================================================= */
+.header {
+  position: fixed; /* Always visible at top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Stays above layout elements */
+
+  display: flex; /* Logo left + Icons right */
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 20px;
+  background-color: #e9f1ff;
+  backdrop-filter: blur(6px); /* Slight glass effect */
+
+  border-bottom: 1px solid #d6e4ff;
+  border-radius: 10px 10px 0 0;
+}
+
+/* =========================================================
+   LEFT SECTION — LOGO + APP TITLE
+   ========================================================= */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between icon & text */
+}
+
+.app-logo {
+  height: 35px;
+  width: auto;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0; /* Remove default spacing */
+}
+
+/* =========================================================
+   RIGHT SECTION — NOTIFICATION + PROFILE ICONS
+   ========================================================= */
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Notification Icon (first) ---------- */
+.notification-icon {
+  width: 26px;
+  margin-right: 25px;
+  cursor: pointer;
+  transition: transform 0.28s ease;
+}
+.notification-icon:hover {
+  transform: scale(1.12); /* Small hover pop */
+}
+
+/* ---------- Profile Icon (second) ---------- */
+.user-profile {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%; /* Circular avatar */
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.user-profile:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.28);
+}
+
+/* ====================== RESPONSIVE — MOBILE ====================== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: row; /* Ensures elements stay horizontal */
+    height: 55px;
+    padding: 8px 14px;
+  }
+
+  .app-title {
+    font-size: 17px; /* Slightly reduced title size */
+  }
+
+  /* Smaller profile for compact UI */
+  .user-profile {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Smaller notification icon */
+  .notification-icon {
+    width: 22px;
+    margin-right: 10px;
+  }
+}
+
+/* -------------------- ✨ FUTURE TODO SUGGESTIONS ✨ --------------------
+  ✔ Add notification badge count (.notification-badge)
+  ✔ Add dropdown on profile click
+  ✔ Change background based on theme (light/dark)
+----------------------------------------------------------------------- */
